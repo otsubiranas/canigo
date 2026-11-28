@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Albanyà – Canigó · Estudi de vídeo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&family=Bebas+Neue&family=Oswald:wght@400;600;700&family=Montserrat:wght@400;600;800&family=Inter:wght@400;600;800&family=Playfair+Display:wght@500;700&family=Roboto+Slab:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+ <header class="top">
+  <h1 id="htitle">Albanyà – Canigó</h1>
+  <span class="sub">Estudi de vídeo de la ruta</span>
+  <div class="spacer"></div>
+  <div class="presets" id="presets"></div>
+ </header>
+ <main class="stagecol">
+  <div class="stage" id="stage"><canvas id="cv"></canvas><div class="loading" id="loading">Carregant el mapa…</div></div>
+  <div class="transport">
+   <button class="btn icon" id="play" aria-label="Reprodueix">▶</button>
+   <input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Posició">
+   <span id="time" class="time">0:00 / 0:00</span>
+  </div>
+  <div class="export">
+   <div class="exrow">
+    <label>Resolució <select id="xres"></select></label>
+    <label class="custom" id="xcustom" hidden>Amplada <input type="number" id="xw" value="1920" min="320" max="7680" step="2"> Alçada <input type="number" id="xh" value="1080" min="320" max="4320" step="2"></label>
+    <label>Fotogrames/s <select id="xfps"><option>24</option><option>25</option><option selected>30</option><option>50</option><option>60</option></select></label>
+    <label>Format <select id="xfmt">
+     <option value="mp4">MP4 (H.264)</option>
+     <option value="webm">WebM (VP9)</option>
+     <option value="webm-alpha">WebM amb transparència</option>
+     <option value="png">Seqüència PNG (ZIP)</option>
+     <option value="rt">Gravació en temps real (navegadors antics)</option>
+    </select></label>
+    <label>Qualitat <select id="xbr"><option value="6">Normal</option><option value="12" selected>Alta</option><option value="25">Molt alta</option><option value="50">Màxima</option></select></label>
+   </div>
+   <div class="exrow">
+    <button class="btn pri" id="xgo">Exporta el vídeo</button>
+    <button class="btn" id="xcancel" hidden>Atura</button>
+    <div class="bar" id="xbarw" hidden><i id="xbar"></i></div>
+    <span id="xmsg" class="msg"></span>
+   </div>
+  </div>
+ </main>
+ <aside class="side" id="side"></aside>
+</div>
+<script src="lib/mp4-muxer.js"></script>
+<script src="lib/webm-muxer.js"></script>
+<script src="lib/fflate.js"></script>
+<script src="lib/three.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
